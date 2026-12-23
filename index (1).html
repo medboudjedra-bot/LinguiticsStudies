@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حديث اللسانيات | بين التراث العربي والحداثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f6f1e7;
+      --bg-card: rgba(255, 253, 248, 0.92);
+      --bg-card-hover: #ffffff;
+      --gold: #9a6f28;
+      --gold-bright: #b68838;
+      --teal: #1d6f6b;
+      --text-main: #1f2930;
+      --text-muted: #5a666d;
+      --border: rgba(154, 111, 40, 0.25);
+      --shadow: 0 14px 34px rgba(31, 41, 48, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(182, 136, 56, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(29, 111, 107, 0.09), transparent 36%),
+        radial-gradient(circle at 50% 88%, rgba(154, 111, 40, 0.08), transparent 45%),
+        linear-gradient(180deg, #faf6ee 0%, #f3ece0 55%, #f7f3ea 100%);
+    }
+
+    .arabic-bg-art {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 243, 234, 0.92);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      display: grid; place-items: center;
+      font-family: 'Amiri', serif; font-size: 1.55rem; color: var(--gold);
+      background: linear-gradient(135deg, rgba(182,136,56,0.14), rgba(29,111,107,0.08));
+    }
+    .brand h1 { font-family: 'Amiri', serif; font-size: 1.48rem; color: #18232a; }
+    .brand span { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: -4px; }
+
+    .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .social-bar { display: flex; align-items: center; gap: 8px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 11px;
+      border: 1px solid var(--border); background: #fff; color: var(--gold);
+      display: grid; place-items: center; text-decoration: none; transition: 0.22s ease;
+    }
+    .social-btn:hover { background: var(--gold); color: #fffdf8; transform: translateY(-2px); }
+    .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links button {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 0.9rem; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+    }
+    .nav-links button:hover, .nav-links button.active {
+      color: var(--teal); border-color: rgba(29,111,107,0.35); background: rgba(29,111,107,0.08); font-weight: 600;
+    }
+
+    .hero {
+      padding: 58px 0 34px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(182, 136, 56, 0.1);
+      color: var(--gold); font-size: 0.88rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h2 {
+      font-family: 'Amiri', serif; font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.35; margin-bottom: 16px; color: #162229;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.06rem; }
+    .quote-strip {
+      max-width: 680px; margin: 0 auto; padding: 14px 22px;
+      border-right: 3.5px solid var(--teal);
+      background: rgba(255, 253, 248, 0.88);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); border-left: 1px solid var(--border);
+      border-radius: 12px; font-family: 'Amiri', serif; font-size: 1.18rem; color: #2b3840;
+      box-shadow: 0 6px 20px rgba(31, 41, 48, 0.04);
+    }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      margin: 28px 0 18px; flex-wrap: wrap;
+    }
+    .section-head h3 { font-family: 'Amiri', serif; font-size: 1.68rem; color: var(--teal); }
+    .search-box { width: min(320px, 100%); }
+    .search-box input {
+      width: 100%; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fffdf8; color: var(--text-main); font-family: inherit; outline: none;
+    }
+    .search-box input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(29,111,107,0.14); }
+
+    .apps-panel {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); margin: 28px 0 34px;
+      position: relative; overflow: hidden;
+    }
+    .apps-panel::before {
+      content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 3.5px;
+      background: linear-gradient(90deg, var(--teal), var(--gold-bright), transparent);
+    }
+    .resource-list { display: flex; flex-direction: column; gap: 12px; }
+    .resource-item {
+      background: #f8f4ec; border: 1px solid rgba(154,111,40,0.18); border-radius: 14px;
+      padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .resource-item h5 { font-size: 0.98rem; color: #18232a; }
+    .resource-item small { color: var(--text-muted); font-size: 0.83rem; }
+    .btn-action {
+      display: inline-block; padding: 7px 14px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--teal), #155552);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; transition: 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-action:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px; padding-bottom: 64px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; cursor: pointer; display: flex; flex-direction: column; gap: 12px;
+      box-shadow: var(--shadow); transition: 0.25s ease; position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 3.5px;
+      background: linear-gradient(90deg, var(--teal), var(--gold-bright), transparent); opacity: 0.85;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--teal); background: var(--bg-card-hover); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem;
+      background: rgba(182,136,56,0.12); border: 1px solid rgba(154,111,40,0.25);
+    }
+    .tag {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(29,111,107,0.1); color: var(--teal); font-weight: 600;
+    }
+    .card h4 { font-family: 'Amiri', serif; font-size: 1.4rem; color: #18232a; }
+    .card p { font-size: 0.94rem; color: var(--text-muted); flex: 1; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; padding-top: 10px;
+      border-top: 1px solid rgba(154,111,40,0.16); font-size: 0.88rem; color: var(--gold); font-weight: 700;
+    }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(24,35,42,0.58); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      width: min(920px, 100%); max-height: 90vh; overflow-y: auto;
+      background: #fbf8f2; border: 1.5px solid var(--gold); border-radius: 22px; padding: 26px;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .modal-header h3 { font-family: 'Amiri', serif; font-size: 1.65rem; color: var(--teal); }
+    .close-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: #fff; font-size: 1.25rem; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* تنسيق بطاقة الملف الكامل للملتقى داخل النافذة المنبثقة */
+    .dossier-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      margin-top: 14px;
+    }
+    .dossier-meta {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    .dossier-meta div {
+      background: #f8f4ec; border: 1px solid rgba(154,111,40,0.18); border-radius: 10px; padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .dossier-section { margin-top: 16px; }
+    .dossier-section h4 {
+      font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--teal);
+      border-bottom: 1px dashed rgba(154,111,40,0.35); padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .dossier-section p, .dossier-section li { font-size: 0.93rem; color: #2b3840; }
+    .dossier-section ul { padding-right: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .dossier-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    .dossier-table th, .dossier-table td {
+      border: 1px solid rgba(154,111,40,0.22); padding: 7px 10px; text-align: right;
+    }
+    .dossier-table th { background: #f3ece0; color: var(--teal); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0; text-align: center;
+      color: var(--text-muted); font-size: 0.9rem; background: rgba(248,243,234,0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="arabic-bg-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="arabesque-grid" width="120" height="120" patternUnits="userSpaceOnUse">
+          <polygon points="60,12 74,46 108,60 74,74 60,108 46,74 12,60 46,46" fill="none" stroke="#9a6f28" stroke-width="1"/>
+          <circle cx="60" cy="60" r="14" fill="none" stroke="#1d6f6b" stroke-width="0.9"/>
+        </pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#arabesque-grid)" opacity="0.45"/>
+    </svg>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark">ح</div>
+        <div>
+          <h1>حديث اللسانيات</h1>
+          <span>التراث اللغوي العربي واللسانيات المعاصرة</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="social-bar" aria-label="حسابات حديث اللسانيات">
+          <a class="social-btn" href="https://www.youtube.com/@Linguistics_talk" target="_blank" rel="noopener" title="يوتيوب @Linguistics_talk" aria-label="يوتيوب">
+            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/linguistics_talk/" target="_blank" rel="noopener" title="إنستغرام @linguistics_talk" aria-label="إنستغرام">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.facebook.com/linguitics.talk" target="_blank" rel="noopener" title="فيسبوك linguitics.talk" aria-label="فيسبوك">
+            <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4a22.7 22.7 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.1v3.2h2.8V22h3.6z"/></svg>
+          </a>
+        </div>
+        <div class="nav-links" id="filterBar">
+          <button class="active" data-filter="all">الكل</button>
+          <button data-filter="events">ملتقيات وندوات</button>
+          <button data-filter="books">كتب</button>
+          <button data-filter="files">ملفات</button>
+          <button data-filter="videos">فيديوهات</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">حديث اللسانيات · GitHub Pages</div>
+      <h2>جسرٌ بين النحو العربي الأصيل<br>ونظريات اللسانيات المعاصرة</h2>
+      <p>
+        منصة رقمية مستقلة تجمع التطبيقات اللسانية، وإعلانات الملتقيات والندوات،
+        والكتب المحققة، والملفات البحثية، والدروس المرئية في واجهة مريحة للعين.
+      </p>
+      <div class="quote-strip">
+        «إنّ اللغة وعاء الفكر، والتقاء التراث بالمنهج الحديث يفتح آفاقًا أرحب للفهم والتحليل»
+      </div>
+    </section>
+
+    <section class="apps-panel" aria-label="تطبيقات لسانية">
+      <div class="section-head" style="margin-top:0;">
+        <h3>🔬 تطبيقات لسانية</h3>
+      </div>
+      <div class="resource-list" id="lingAppsList"></div>
+    </section>
+
+    <div class="section-head">
+      <h3>الأقسام والخزائن والإعلانات</h3>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث في الأقسام..." />
+      </div>
+    </div>
+
+    <section class="grid" id="cardsGrid"></section>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">—</h3>
+          <p id="modalDesc" style="color:var(--text-muted); font-size:0.9rem;">—</p>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="إغلاق">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      © 2026 حديث اللسانيات — مشروع مستقل مُستضاف على GitHub Pages.
+    </div>
+  </footer>
+
+  <script>
+    const linguisticApps = [
+      { title: "محلل الجذور والأوزان الصرفية", meta: "أداة ويب · صرف وتوليد", link: "#", btn: "تشغيل الأداة" },
+      { title: "مُشجّر التراكيب النحوية واللسانية", meta: "أداة تحليل · نحو حديث", link: "#", btn: "تشغيل الأداة" },
+      { title: "مختبر المدونات والسياقات التداولية", meta: "أداة بحثية · Corpuses", link: "#", btn: "زيارة" }
+    ];
+
+    const SKIKDA_CONFERENCE_HTML = `
+      <div class="dossier-card">
+        <div class="dossier-meta">
+          <div><strong>الجهة المنظمة:</strong> جامعة 20 أوت 1955 – سكيكدة، كلية الآداب واللغات، قسم اللغة والأدب العربي</div>
+          <div><strong>التاريخ:</strong> الإثنين 12 أفريل 2027م</div>
+          <div><strong>المكان:</strong> قاعة المحاضرات الكبرى</div>
+          <div><strong>رئيس الملتقى:</strong> د. طارق يومود (ورد في الملصق؛ وفي ص. 5: الدكتور طارق بومود)</div>
+          <div><strong>المنسّق العام:</strong> الدكتور سفيان بوعنينبة</div>
+          <div><strong>الرئيس الشرفي:</strong> أ.د. عبد السلام جغدير (عميد الكلية)</div>
+          <div><strong>البريد الإلكتروني:</strong> <a href="mailto:Pragmatics820@gmail.com">Pragmatics820@gmail.com</a></div>
+        </div>
+
+        <div class="dossier-section">
+          <h4>الديباجة</h4>
+          <p>تُعدّ التداولية تحوّلاً إبستمولوجيًا في مسار الدرس اللساني، إذ أعادت بناء موضوع اللغة خارج حدود البنية المغلقة، لتُدرجه ضمن شبكة من العلاقات التي يتقاطع فيها القول بالسياق. وعندما انتقلت إلى الدرس العربي انخرطت في سيرورة تلقٍّ معقّدة تداخلت فيها رهانات الترجمة بإشكالات الفهم، وتفرّع عنها سؤال التوطين والتأصيل في سياق عربي يتسم بخصوصياته اللغوية والثقافية.</p>
+        </div>
+
+        <div class="dossier-section">
+          <h4>الإشكالية وأبرز تساؤلاتها</h4>
+          <p>مساءلة إمكان الانتقال من تلقٍّ قائم على النقل والاستيعاب الشكلي إلى تلقٍّ نقدي واعٍ قادر على إعادة توطين التداولية في السياق العربي، ومن أسئلتها: هل تعود إشكالية التلقي إلى طبيعة المفاهيم أم إلى طرائق توظيفها؟ وإلى أي مدى بلور الخطاب اللساني العربي وعياً إبستمولوجياً نقدياً؟ وما السبل الكفيلة بتجاوز هذه الإشكالات؟</p>
+        </div>
+
+        <div class="dossier-section">
+          <h4>أهداف الملتقى</h4>
+          <ul>
+            <li>استقصاء الأصول المعرفية والمرجعيات النظرية للتداولية ومساءلة تمثلاتها الإجرائية في السياق العربي.</li>
+            <li>تحليل الخلفيات الإبستمولوجية لأزمة التلقي ورصد مظاهر الإرباك المنهجي.</li>
+            <li>تشخيص الانعكاسات المعرفية في الكتابات اللسانية والنقدية العربية المعاصرة.</li>
+            <li>مقارنة التصورات الداعية إلى التأصيل أو التكييف أو إعادة البناء لتفادي الاستلاب المفاهيمي.</li>
+            <li>فتح آفاق التفكير في مشروع تداولي عربي يراعي الخصوصيات الثقافية واللغوية والحضارية.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-section">
+          <h4>محاور الملتقى</h4>
+          <ul>
+            <li><strong>المحور الأول:</strong> الخلفيات الإبستمولوجية والمنهجية لتلقي اللسانيات التداولية.</li>
+            <li><strong>المحور الثاني:</strong> التداولية في ممارسات التحليل والخطاب في السياق العربي.</li>
+            <li><strong>المحور الثالث:</strong> التداولية في واقع التعليم الجامعي العربي.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-section">
+          <h4>شروط المشاركة والمواعيد المهمة</h4>
+          <ul>
+            <li>مداخلة أصيلة فردية (من إعداد باحث واحد) ضمن أحد المحاور، تخضع للتحكيم العلمي.</li>
+            <li>الحجم: بين 15 و20 صفحة، بخط Traditional Arabic (حجم 16 للمتن و14 للهوامش)، هوامش 2 سم من جميع الجهات.</li>
+            <li><strong>آخر أجل لاستقبال المداخلات كاملة:</strong> 20 مارس 2027م.</li>
+            <li><strong>الإشعار بالقبول:</strong> 27 مارس 2027م.</li>
+            <li><strong>إرسال النسخ النهائية المعدّلة:</strong> 04 أفريل 2027م.</li>
+            <li><strong>تاريخ الانعقاد:</strong> الإثنين 12 أفريل 2027م.</li>
+            <li><strong>النشر:</strong> كتاب جماعي أو عدد خاص.</li>
+          </ul>
+        </div>
+
+        <div class="dossier-section">
+          <h4>اللجنة العلمية (رئيسها: أ.م.ب ياسر خلفاوي)</h4>
+          <table class="dossier-table">
+            <thead><tr><th>الاسم واللقب</th><th>الرتبة العلمية</th><th>الجامعة / المركز</th><th>الصفة</th></tr></thead>
+            <tbody>
+              <tr><td>ياسر خلفاوي</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>رئيسا</td></tr>
+              <tr><td>رياض بن جامع</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>زهير بوخيار</td><td>أستاذ التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>عبد الرزاق بوقطوش</td><td>أستاذ التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>أحسن دواس</td><td>أستاذ التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>نسيمة ضاضي سيسطة</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>نسيمة علوي</td><td>أستاذة التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>أنيس فيلالي</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>فريدة بن عاشور</td><td>أستاذة التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>سامية يحياوي</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>آسيا بن عبدي</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>طارق بوحالة</td><td>أستاذ التعليم العالي</td><td>جامعة عبد الحفيظ بوالصوف – ميلة</td><td>عضوا</td></tr>
+              <tr><td>سمير سوالمية</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>زكريا مخلوفي</td><td>أستاذ التعليم العالي</td><td>المركز الجامعي الشاذلي بن جديد – الطارف</td><td>عضوا</td></tr>
+              <tr><td>عبد القادر طالب</td><td>أستاذ التعليم العالي</td><td>جامعة محمد بوقرة – بومرداس</td><td>عضوا</td></tr>
+              <tr><td>رضا بركاني</td><td>أستاذ التعليم العالي</td><td>جامعة عبد الحفيظ بوالصوف – ميلة</td><td>عضوا</td></tr>
+              <tr><td>هشام صويلح</td><td>أستاذ التعليم العالي</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>فاتح عياد</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>حسين بوبلوطة</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>شريفة مختيش</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>عمار لعويجي</td><td>أستاذ التعليم العالي</td><td>المركز الجامعي بريكة – باتنة</td><td>عضوا</td></tr>
+              <tr><td>الربيع بوجلال</td><td>أستاذ التعليم العالي</td><td>جامعة محمد بوضياف – المسيلة</td><td>عضوا</td></tr>
+              <tr><td>عمار بشيري</td><td>أستاذ التعليم العالي</td><td>جامعة عبد الحفيظ بوالصوف – ميلة</td><td>عضوا</td></tr>
+              <tr><td>إسماعيل خنطوط</td><td>أستاذ محاضر (أ)</td><td>جامعة عبد الحفيظ بوالصوف – ميلة</td><td>عضوا</td></tr>
+              <tr><td>هدى بن عزيزة</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>محمد لعور</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>رابح أوموادن</td><td>أستاذ محاضر (أ)</td><td>جامعة مولود معمري – تيزي وزو</td><td>عضوا</td></tr>
+              <tr><td>محمد حلوش</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>سهام رابح</td><td>أستاذة محاضرة (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>مصطفى بوبعيو</td><td>أستاذ محاضر (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dossier-section">
+          <h4>اللجنة التنظيمية (رئيسها: أ.م.أ عمار مقدّم)</h4>
+          <table class="dossier-table">
+            <thead><tr><th>الاسم واللقب</th><th>الرتبة العلمية</th><th>الجامعة</th><th>الصفة</th></tr></thead>
+            <tbody>
+              <tr><td>عمار مقدّم</td><td>أستاذ مساعد (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>رئيسا</td></tr>
+              <tr><td>حسين زروال</td><td>أستاذ مساعد (أ)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>علي بعبوش</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>هشام لعور</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>سعاد زنير</td><td>أستاذة محاضرة (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>عصام إبراهيم بوناب</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>سلمى معلم</td><td>أستاذة محاضرة (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>هاجر بوعكاز</td><td>أستاذة محاضرة (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>كمال وينز</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>خلاف بوحالة</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>مصطفى بوبعيو</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+              <tr><td>كمال خلخال</td><td>أستاذ محاضر (ب)</td><td>جامعة 20 أوت 1955 – سكيكدة</td><td>عضوا</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    const data = [
+      {
+        id: "events",
+        category: "events",
+        icon: "📢",
+        badge: "مُحدّث · 2027",
+        title: "إعلان الملتقيات والندوات",
+        description: "أخبار الملتقيات الوطنية والدولية، الندوات العلمية، الأيام الدراسية، وورشات التكوين.",
+        countText: "1 ملتقى مدرج + إعلانات",
+        items: [
+          {
+            title: "الملتقى الوطني الأول: التداولية بين المرجعية الغربية والسياق العربي (إشكاليات التلقي ورهانات التوطين)",
+            meta: "جامعة 20 أوت 1955 – سكيكدة · الإثنين 12 أفريل 2027م · Pragmatics820@gmail.com",
+            dossier: true,
+            btn: "عرض الملف الكامل"
+          },
+          {
+            title: "ندوة علمية عبر الإنترنت: قراءات معاصرة في نظرية النظم",
+            meta: "عن بُعد · بث مباشر عبر يوتيوب",
+            link: "https://www.youtube.com/@Linguistics_talk",
+            btn: "المشاهدة"
+          }
+        ]
+      },
+      {
+        id: "books",
+        category: "books",
+        icon: "📚",
+        badge: "تراث ومعاصرة",
+        title: "خزانة الكتب والمصادر",
+        description: "أمهات كتب النحو والبلاغة والتراث اللغوي، إلى جانب المراجع اللسانية الحديثة.",
+        countText: "4 كتب نموذجية",
+        items: [
+          { title: "الكتاب — سيبويه", meta: "PDF · التراث النحوي العربي", link: "#", btn: "تحميل / قراءة" },
+          { title: "الخصائص — ابن جني", meta: "PDF · فلسفة اللغة وأصولها", link: "#", btn: "تحميل / قراءة" },
+          { title: "دلائل الإعجاز — عبد القاهر الجرجاني", meta: "PDF · نظرية النظم والدلالة", link: "#", btn: "تحميل / قراءة" },
+          { title: "محاضرات في اللسانيات العامة — دي سوسير", meta: "PDF · اللسانيات البنيوية", link: "#", btn: "تحميل / قراءة" }
+        ]
+      },
+      {
+        id: "files",
+        category: "files",
+        icon: "🗂️",
+        badge: "مقالات ومطويات",
+        title: "الملفات والأبحاث العلمية",
+        description: "أوراق بحثية محكمة، مطويات جامعية، وعروض تقديمية في التداولية والدلالة والتركيب.",
+        countText: "3 ملفات نموذجية",
+        items: [
+          { title: "الرابط بين التداولية العربية ونظرية أفعال الكلام", meta: "PDF · ورقة بحثية", link: "#", btn: "فتح الملف" },
+          { title: "مدخل إلى نحو التبعية واللسانيات التوليدية", meta: "DOCX / PDF · ملخص محاضرات", link: "#", btn: "فتح الملف" },
+          { title: "قالب كتابة بحث لساني جاهز للطباعة", meta: "DOCX · قالب منسّق", link: "#", btn: "تحميل القالب" }
+        ]
+      },
+      {
+        id: "videos",
+        category: "videos",
+        icon: "🎬",
+        badge: "محاضرات مرئية",
+        title: "الفيديوهات والمجالس العلمية",
+        description: "شروحات مصورة، ندوات مسجلة، وسلاسل مبسطة عبر قناة حديث اللسانيات.",
+        countText: "3 سلاسل نموذجية",
+        items: [
+          { title: "مدخل إلى علم الدلالة بين التراث واللسانيات الحديثة", meta: "يوتيوب @Linguistics_talk", link: "https://www.youtube.com/@Linguistics_talk", btn: "مشاهدة" },
+          { title: "كيف تقرأ التراث النحوي بعين لسانية معاصرة؟", meta: "يوتيوب @Linguistics_talk", link: "https://www.youtube.com/@Linguistics_talk", btn: "مشاهدة" },
+          { title: "مقدمة في معالجة اللغة العربية الطبيعية (NLP)", meta: "يوتيوب @Linguistics_talk", link: "https://www.youtube.com/@Linguistics_talk", btn: "مشاهدة" }
+        ]
+      }
+    ];
+
+    function renderItemsHtml(items) {
+      return items.map((item, idx) => {
+        const action = item.dossier
+          ? `<button type="button" class="btn-action" onclick="openSkikdaDossier()">${item.btn}</button>`
+          : `<a class="btn-action" href="${item.link}" target="_blank" rel="noopener">${item.btn}</a>`;
+        return `
+          <div class="resource-item">
+            <div>
+              <h5>${item.title}</h5>
+              <small>${item.meta}</small>
+            </div>
+            ${action}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openSkikdaDossier = function() {
+      document.getElementById("modalTitle").textContent = "📢 الملتقى الوطني الأول — جامعة 20 أوت 1955 – سكيكدة";
+      document.getElementById("modalDesc").textContent = "التداولية بين المرجعية الغربية والسياق العربي: إشكاليات التلقي ورهانات التوطين (12 أفريل 2027م)";
+      document.getElementById("modalBody").innerHTML = SKIKDA_CONFERENCE_HTML;
+      document.getElementById("modalOverlay").classList.add("open");
+    };
+
+    document.getElementById("lingAppsList").innerHTML = renderItemsHtml(linguisticApps);
+
+    const grid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll("#filterBar button");
+    let currentFilter = "all";
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+      const filtered = data.filter(card => {
+        const matchFilter = currentFilter === "all" || card.category === currentFilter;
+        const matchSearch = card.title.toLowerCase().includes(q) || card.description.toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px;">لا توجد نتائج مطابقة للبحث.</p>`;
+        return;
+      }
+      filtered.forEach(card => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `
+          <div class="card-top">
+            <div class="icon-box">${card.icon}</div>
+            <span class="tag">${card.badge}</span>
+          </div>
+          <h4>${card.title}</h4>
+          <p>${card.description}</p>
+          <div class="card-footer">
+            <span>${card.countText}</span>
+            <span>عرض المحتوى ←</span>
+          </div>
+        `;
+        el.addEventListener("click", () => {
+          document.getElementById("modalTitle").textContent = `${card.icon} ${card.title}`;
+          document.getElementById("modalDesc").textContent = card.description;
+          document.getElementById("modalBody").innerHTML = `<div class="resource-list">${renderItemsHtml(card.items)}</div>`;
+          document.getElementById("modalOverlay").classList.add("open");
+        });
+        grid.appendChild(el);
+      });
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("modalOverlay").classList.remove("open"));
+    document.getElementById("modalOverlay").addEventListener("click", e => { if (e.target.id === "modalOverlay") e.target.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("modalOverlay").classList.remove("open"); });
+
+    searchInput.addEventListener("input", renderCards);
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
